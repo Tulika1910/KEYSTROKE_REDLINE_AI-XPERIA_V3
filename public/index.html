@@ -162,12 +162,8 @@ const TR=[
 {n:'UNDERGROUND CIRCUIT',s:'Sector 7',df:3,c:'#2dd4bf',t:'Beneath the city the lights are low and the rules do not exist. Tunnels echo with engines and there is no mercy for mistakes. Keep your head down, hit every turn, and surface as the champion.'}];
 const MODES=[{n:'1 PLAYER',k:1,c:'#22d3ee',d:'Solo time attack. Chase the global fastest time.',b:'01'},{n:'2 PLAYERS',k:2,c:'#fbbf24',d:'Live duel on two devices. Share a room code and race head to head.',b:'02'}];
 let ci=0,ti=0,mi=0,G=null,DB=null,ROOM=null,USER=null,UID='';
-/* ---- Firebase (only used outside claude.ai) ------------------------------------------
-   Auth          anonymous sign-in; the uid is stamped on every run and prefixes every room peer id
-   Realtime DB   rooms/<kr-code>/<uid>_<tab>   live duel presence, removed automatically on disconnect
-   Firestore     runs/<runId>                  one document per finished race (leaderboard + history)
-   Every failure is labelled by source (Auth / Realtime DB / Firestore) in the corner chip and console. */
-const FIREBASE_CONFIG={apiKey:"AIzaSyA2khnTQ24iWh9LpxdJghd1UeQEDvlhUdk",authDomain:"keystroke-redline.firebaseapp.com",databaseURL:"https://keystroke-redline-default-rtdb.firebaseio.com",projectId:"keystroke-redline",storageBucket:"keystroke-redline.firebasestorage.app",messagingSenderId:"151844245611",appId:"1:151844245611:web:a1b984bead4f139ddaa12e"};
+   
+const FIREBASE_CONFIG={apiKey:"YOUR_API_KEY",authDomain:"",databaseURL:"",projectId:"",storageBucket:"",messagingSenderId:"",appId:""};
 const FB={on:false,off:0,err:'',short:'',src:'',conn:false,uid:''},srvNow=()=>Date.now()+FB.off;
 const FB_HINT={
  'auth/operation-not-allowed':'Turn on Anonymous sign-in (Firebase Console > Authentication > Sign-in method).',
